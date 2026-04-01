@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MarineTravel News</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Source+Serif+4:opsz,wght@8..60,300;8..60,400;8..60,600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink: #1a1a1a;
+      --paper: #f5f0e8;
+      --accent: #c0392b;
+      --muted: #6b6559;
+      --rule: #c8bfae;
+    }
+
+    body {
+      background: var(--paper);
+      color: var(--ink);
+      font-family: 'Source Serif 4', Georgia, serif;
+      font-weight: 300;
+      line-height: 1.7;
+      min-height: 100vh;
+    }
+
+    /* TOP BAR */
+    .topbar {
+      background: var(--ink);
+      color: #f5f0e8;
+      text-align: center;
+      padding: 6px 16px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    /* MASTHEAD */
+    .masthead {
+      border-bottom: 3px double var(--ink);
+      padding: 24px 20px 16px;
+      text-align: center;
+    }
+
+    .masthead-kicker {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .masthead-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 8vw, 58px);
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .masthead-sub {
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      text-transform: uppercase;
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+      padding: 5px 0;
+      margin-top: 10px;
+    }
+
+    /* NAV */
+    nav {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      padding: 10px 20px;
+      border-bottom: 1px solid var(--rule);
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    nav a:hover { color: var(--accent); }
+
+    /* BREAKING BANNER */
+    .breaking {
+      background: var(--accent);
+      color: white;
+      text-align: center;
+      padding: 10px 20px;
+      font-size: 12px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 600;
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.88; }
+    }
+
+    /* MAIN LAYOUT */
+    .container {
+      max-width: 780px;
+      margin: 0 auto;
+      padding: 32px 20px 60px;
+    }
+
+    /* ARTICLE */
+    .article-section {
+      font-size: 11px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    h1.article-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(26px, 6vw, 44px);
+      line-height: 1.15;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .article-deck {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(15px, 3vw, 19px);
+      font-style: italic;
+      color: var(--muted);
+      line-height: 1.45;
+      border-left: 3px solid var(--accent);
+      padding-left: 14px;
+      margin-bottom: 20px;
+    }
+
+    .byline {
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--rule);
+      margin-bottom: 22px;
+    }
+
+    .byline strong { color: var(--ink); }
+
+    /* PHOTO */
+    .photo-block {
+      margin: 0 0 24px;
+    }
+
+    .photo-placeholder {
+      background: linear-gradient(160deg, #c8d8e8 0%, #a0bfd4 50%, #7a9fb8 100%);
+      height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .photo-placeholder::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        -30deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,0.04) 18px,
+        rgba(255,255,255,0.04) 19px
+      );
+    }
+
+    .ship-icon {
+      font-size: 60px;
+      opacity: 0.55;
+      z-index: 1;
+    }
+
+    .photo-caption {
+      font-size: 11.5px;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 6px;
+      line-height: 1.4;
+    }
+
+    /* BODY TEXT */
+    p {
+      font-size: 16px;
+      line-height: 1.75;
+      margin-bottom: 18px;
+      font-weight: 300;
+    }
+
+    p.lead {
+      font-size: 18px;
+      font-weight: 400;
+      line-height: 1.65;
+    }
+
+    /* PULL QUOTE */
+    blockquote.pull {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(18px, 4vw, 24px);
+      font-style: italic;
+      line-height: 1.4;
+      border-top: 2px solid var(--ink);
+      border-bottom: 2px solid var(--ink);
+      padding: 18px 0;
+      margin: 28px 0;
+      color: var(--ink);
+    }
+
+    blockquote.pull cite {
+      display: block;
+      font-family: 'Source Serif 4', serif;
+      font-size: 11px;
+      font-style: normal;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    /* INFO BOX */
+    .infobox {
+      background: white;
+      border: 1px solid var(--rule);
+      border-left: 4px solid var(--accent);
+      padding: 18px 20px;
+      margin: 28px 0;
+    }
+
+    .infobox h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 15px;
+      font-weight: 700;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      font-style: normal;
+    }
+
+    .infobox ul {
+      padding-left: 18px;
+    }
+
+    .infobox li {
+      font-size: 14px;
+      margin-bottom: 6px;
+      line-height: 1.5;
+    }
+
+    .infobox li strong { color: var(--accent); }
+
+    /* DISCLAIMER (hidden, for the prankster) */
+    .disclaimer {
+      margin-top: 40px;
+      padding-top: 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 11px;
+      color: var(--rule);
+      text-align: center;
+      letter-spacing: 0.05em;
+      user-select: none;
+    }
+
+    /* FOOTER */
+    footer {
+      text-align: center;
+      font-size: 10px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      border-top: 3px double var(--ink);
+      padding: 16px 20px;
+      margin-top: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="topbar">Wednesday, April 1, 2026 &nbsp;|&nbsp; Your source for maritime travel news</div>
+
+  <header class="masthead">
+    <div class="masthead-kicker">Est. 2001</div>
+    <div class="masthead-title">MarineTravel News</div>
+    <div class="masthead-sub">Global Cruise &amp; Passenger Shipping &nbsp;&bull;&nbsp; Industry Intelligence &nbsp;&bull;&nbsp; Route Updates</div>
+  </header>
+
+  <nav>
+    <a href="#">Home</a>
+    <a href="#">Industry</a>
+    <a href="#">Routes</a>
+    <a href="#">Ports</a>
+    <a href="#">Finance</a>
+    <a href="#">Opinion</a>
+  </nav>
+
+  <div class="breaking">&#9888; Breaking: Multiple summer sailings under review amid fuel cost surge</div>
+
+  <div class="container">
+
+    <div class="article-section">Industry &rsaquo; Cancellations</div>
+
+    <h1 class="article-title">Fuel Crisis Threatens Summer Cruise Season: Several Departures Now "Highly Unlikely"</h1>
+
+    <p class="article-deck">Rising bunkering costs have placed a string of Mediterranean and Baltic sailings in jeopardy, with industry sources warning that operators may have no choice but to pull selected routes.</p>
+
+    <div class="byline">
+      By <strong>Eleanor Marsh</strong>, Maritime Correspondent &nbsp;&bull;&nbsp; April 1, 2026 &nbsp;&bull;&nbsp; 08:47 GMT
+    </div>
+
+    <div class="photo-block">
+      <img src="cruise.webp" style="width:100%; height:440px; object-fit:cover;">
+      </div>
+      <p class="photo-caption">A Costa Cruises vessel navigating the Aegean. Several departures from Athens are among those flagged for potential cancellation. (Illustrative photo)</p>
+    </div>
+
+    <p class="lead">A sharp and sustained increase in marine fuel costs is forcing major cruise operators to reassess their summer 2026 schedules, with industry insiders telling MarineTravel News that cancellations are now a serious possibility for a number of high-profile sailings across Europe.</p>
+
+    <p>Bunkering prices at key Mediterranean ports have climbed more than 34 percent since January, driven by tightening global supply and the continued roll-out of low-sulphur fuel mandates under IMO 2026 regulations. For operators running older vessels on tighter margins, the economics of certain itineraries have become increasingly difficult to justify.</p>
+
+    <p>"We are in contact with several carriers who are quietly reviewing their Q3 exposure," one senior port agent in Piraeus told this publication, speaking on condition of anonymity. "Decisions could come as soon as the next few weeks."</p>
+
+    <blockquote class="pull">
+      "The margins on some of these shorter Mediterranean hops simply do not work anymore at current fuel prices. Operators are not going to absorb a loss of that scale."
+      <cite>Senior analyst, European Cruise Industry Monitor</cite>
+    </blockquote>
+
+    <p>Among the sailings now considered most at risk are several departing from Athens (Piraeus) during the peak summer window. Costa Cruises' 14-night Eastern Mediterranean sailing scheduled to depart Athens on <strong>3 July 2026</strong> has been flagged by multiple sources as particularly vulnerable, given the route's fuel-intensive itinerary and the vessel class involved. Costa has not issued any official statement, but a spokesperson acknowledged to this publication that the company is "continuously monitoring operational costs across all summer deployments."</p>
+
+    <div class="infobox">
+      <h3>Sailings Currently Under Review</h3>
+      <ul>
+        <li><strong>Costa Cruises</strong> - Eastern Mediterranean, departing Athens (Piraeus) <strong>3 July 2026</strong>. Described by sources as "highly uncertain" due to bunkering costs at Piraeus and Heraklion.</li>
+        <li><strong>MSC Cruises</strong> - Western Mediterranean loop ex-Barcelona, <strong>late June 2026</strong>. Under review following a revision of fuel surcharge projections.</li>
+        <li><strong>Viking Ocean Cruises</strong> - Norwegian Fjords sailing, Bergen departure <strong>12 July 2026</strong>. Flagged due to elevated LNG bunkering costs in Scandinavia.</li>
+        <li><strong>Regent Seven Seas</strong> - Adriatic Discovery cruise, Venice departure <strong>19 July 2026</strong>. Cost review said to be ongoing.</li>
+      </ul>
+    </div>
+
+    <p>The crisis is not limited to smaller operators. Analysts at the European Cruise Industry Monitor noted this week that even the largest lines are facing pressure, with fuel now accounting for up to 28 percent of total voyage operating costs on some itineraries, up from roughly 19 percent two years ago.</p>
+
+    <p>Passengers booked on affected sailings are advised to monitor communications from their operators closely and to review their travel insurance terms. Industry observers expect formal announcements, if any cancellations are confirmed, to come no later than mid-April, giving operators time to process refunds ahead of the summer season.</p>
+
+    <p>A spokesperson for the European Cruise Council said the organisation was "in dialogue with member lines" but declined to comment on specific routes or operators. "We are working to support operators through a genuinely challenging cost environment," the statement read.</p>
+
+    <p>For now, passengers booked on summer sailings can only wait. For those with a Costa departure from Athens on 3 July, that wait may be a particularly anxious one.</p>
+
+    <div class="disclaimer">This article was created for entertainment purposes. Happy April Fools' Day!</div>
+
+  </div>
+
+  <footer>
+    &copy; 2026 MarineTravel News &nbsp;&bull;&nbsp; All rights reserved &nbsp;&bull;&nbsp; Not affiliated with any cruise operator
+  </footer>
+
+</body>
+</html>
